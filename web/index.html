@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>English Pronunciation Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <div class="badge">TTS</div>
+          <div>
+            <h1>English Pronunciation Trainer</h1>
+            <p>Metni yaz, sesi üret, fonemleri gör.</p>
+          </div>
+        </div>
+        <div class="api">
+          <label for="apiBase">API</label>
+          <input id="apiBase" type="text" value="http://127.0.0.1:4004" />
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <label for="text">Text</label>
+          <textarea id="text" rows="3" placeholder="Örn: Hello world."></textarea>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <label>Playback text</label>
+          <div id="textPreview" class="textPreview">—</div>
+        </div>
+
+        <div class="actions">
+          <button id="btn" class="primary">Synthesize</button>
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="card audioCard">
+          <h2>Audio</h2>
+          <audio id="audio" controls></audio>
+        </section>
+
+        <section class="card">
+          <h2>Spectrogram</h2>
+          <div id="imgBox" class="imgBox" aria-label="Spectrogram zoom">
+            <img id="img" alt="Spectrogram" />
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>History</h2>
+          <div id="history" class="history">Henüz yok.</div>
+        </section>
+      </section>
+
+      <section class="card">
+        <h2>Phonemes</h2>
+        <div id="phonemes" class="phonemes">—</div>
+      </section>
+    </main>
+
+    <div id="imgOverlay" class="imgOverlay" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Other local virtualenvs
+.venv311/
+
+# FastSpeech2 large artifacts / datasets
+FastSpeech2/output/
+FastSpeech2/preprocessed_data/
+FastSpeech2/raw_data/
+
+# FastSpeech2 demo assets / big model archives
+FastSpeech2/demo/
+FastSpeech2/hifigan/*.pth
+FastSpeech2/hifigan/*.pth.tar
+FastSpeech2/hifigan/*.pth.tar.gz
+FastSpeech2/hifigan/*.pth.tar.zip
+FastSpeech2/hifigan/*.zip
+
+# Logs / temp
+*.log

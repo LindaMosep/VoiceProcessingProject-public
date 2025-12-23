@@ -1,0 +1,223 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1a2e;
+  --panel2:#0c1629;
+  --text:#e7eefc;
+  --muted:#a8b4d0;
+  --accent:#6ea8fe;
+  --danger:#ff6b6b;
+  --ok:#3ddc97;
+  --border:rgba(231,238,252,.10);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  background: radial-gradient(1200px 700px at 20% 0%, #13254a 0%, var(--bg) 55%), var(--bg);
+  color:var(--text);
+}
+.shell{max-width:1200px; margin:0 auto; padding:28px 16px 40px}
+.header{display:flex; gap:16px; align-items:flex-end; justify-content:space-between; margin-bottom:18px}
+.brand{display:flex; gap:12px; align-items:center}
+.badge{
+  width:44px; height:44px; display:grid; place-items:center;
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(110,168,254,.18), rgba(110,168,254,.06));
+  border-radius:14px; font-weight:800; letter-spacing:.5px;
+}
+.header h1{margin:0; font-size:18px}
+.header p{margin:4px 0 0; color:var(--muted); font-size:13px}
+.api{display:flex; flex-direction:column; gap:6px; min-width:320px}
+label{font-size:12px; color:var(--muted)}
+input, textarea{
+  width:100%;
+  border:1px solid var(--border);
+  background: rgba(15,26,46,.75);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  outline:none;
+}
+textarea{resize:vertical; min-height:72px}
+.card{
+  border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(15,26,46,.86), rgba(12,22,41,.78));
+  border-radius:16px;
+  padding:14px;
+}
+.row{display:flex; flex-direction:column; gap:8px}
+.actions{display:flex; align-items:center; gap:12px; margin-top:12px}
+button{
+  border:1px solid var(--border);
+  background: rgba(110,168,254,.14);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+}
+button.primary{background: linear-gradient(180deg, rgba(110,168,254,.35), rgba(110,168,254,.18));}
+button:disabled{opacity:.55; cursor:not-allowed}
+.status{font-size:13px; color:var(--muted)}
+.status.error{color:var(--danger)}
+.status.ok{color:var(--ok)}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; align-items:start; grid-auto-rows:min-content}
+.grid > .card{align-self:start}
+@media (max-width: 900px){ .grid{grid-template-columns:1fr} .api{min-width:200px} .header{flex-direction:column; align-items:stretch} }
+
+.card h2{margin:0 0 10px; font-size:14px; color:var(--text)}
+audio{width:100%}
+
+/* Keep the Audio card from stretching with the grid row height */
+.audioCard{
+  height: 116px;
+  min-height: 116px;
+  max-height: 116px;
+  display:flex;
+  flex-direction:column;
+  align-self:start;
+  overflow:hidden;
+}
+
+.audioCard audio{
+  margin-top:auto;
+  /* Keep the player from becoming ultra-wide on large screens */
+  max-width: 760px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.imgBox{
+  width:100%;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: rgba(0,0,0,.12);
+  overflow:hidden;
+  position:relative;
+  height: 170px;
+  min-height: 170px;
+  max-height: 170px;
+  cursor: zoom-in;
+}
+
+.imgOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  z-index: 55;
+  display:none;
+}
+
+.imgOverlay.show{display:block;}
+
+img{
+  width:100%;
+  height:auto;
+  display:none;
+}
+
+.imgBox img{
+  display:block;
+  border:0;
+  border-radius:0;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  will-change: transform;
+  width:100%;
+  height:100%;
+  object-fit: contain;
+}
+
+/* Click-to-zoom spectrogram (full-page) */
+.imgBox.zoomed{overflow:visible; cursor: zoom-out;}
+
+.imgBox.zoomed img{
+  position: fixed;
+  top: 8vh;
+  left: 6vw;
+  width: 88vw;
+  height: 84vh;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.18);
+  z-index: 60;
+  transform: scale(1.25);
+}
+
+.imgBox:focus-within{outline:2px solid rgba(110,168,254,.20); outline-offset:2px}
+
+.hint{margin-top:8px; color:var(--muted); font-size:12px}
+.phonemes{
+  padding:12px;
+  border-radius:12px;
+  border:1px dashed rgba(231,238,252,.22);
+  background: rgba(0,0,0,.10);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  white-space:pre-wrap;
+  word-break:break-word;
+  max-height: 210px;
+  overflow:auto;
+}
+
+.textPreview{
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px dashed rgba(231,238,252,.22);
+  background: rgba(0,0,0,.10);
+  color: var(--text);
+  line-height:1.55;
+  white-space:pre-wrap;
+  word-break:break-word;
+  max-height: 140px;
+  overflow:auto;
+}
+
+.textWord{
+  display:inline-block;
+}
+
+.textWord.active{
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.phonemeTokens{display:flex; flex-wrap:wrap; gap:0; align-items:baseline; max-width:100%}
+.phonemeWord{display:inline-flex; flex-wrap:wrap; gap:0; align-items:baseline; margin-right:10px; min-width:0; max-width:100%}
+.phonemeSep{display:inline-block; width:10px}
+.phonemeSlash{display:inline-block; margin-right:10px; color:var(--muted); user-select:none}
+.phonemeToken{
+  padding:2px 5px;
+  border-radius:8px;
+  border:1px solid rgba(231,238,252,.10);
+  background: rgba(15,26,46,.35);
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.25;
+  min-width:0;
+}
+.phonemeToken:focus{outline:2px solid rgba(110,168,254,.35); outline-offset:2px}
+.phonemeToken.active{
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.history{display:flex; flex-direction:column; gap:8px}
+.historyItem{
+  border:1px solid rgba(231,238,252,.10);
+  background: rgba(15,26,46,.35);
+  border-radius:12px;
+  padding:10px 10px;
+  cursor:pointer;
+}
+.historyItem:hover{border-color: rgba(110,168,254,.28)}
+.historyTop{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.historyText{font-size:13px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.historyMeta{font-size:12px; color:var(--muted); white-space:nowrap}
+.historyPhones{margin-top:6px; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.footer{margin-top:14px}
+.small{font-size:12px; color:var(--muted)}
